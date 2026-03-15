@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>「やさしさ」と「冷たさ」の心理</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#f4f4f4;
+font-family:'Zen Kaku Gothic New',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+width:320px;
+height:480px;
+background:white;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+box-sizing:border-box;
+position:relative;
+}
+
+.dots{
+position:absolute;
+top:14px;
+display:flex;
+gap:6px;
+}
+
+.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#ddd;
+}
+
+.dot.active{
+background:black;
+}
+
+.text{
+font-size:20px;
+line-height:1.6;
+opacity:0;
+transform:translateY(10px);
+transition:.7s;
+}
+
+.text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.big{
+font-size:24px;
+font-weight:700;
+}
+
+.quote{
+font-size:18px;
+font-style:italic;
+}
+
+.book{
+display:none;
+flex-direction:column;
+align-items:center;
+}
+
+.book img{
+width:150px;
+border-radius:6px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.title{
+margin-top:10px;
+font-weight:700;
+}
+
+.author{
+font-size:13px;
+opacity:.6;
+}
+
+.button{
+margin-top:12px;
+padding:10px 18px;
+border-radius:20px;
+background:black;
+color:white;
+text-decoration:none;
+font-size:13px;
+font-weight:700;
+}
+
+.replay{
+margin-top:10px;
+font-size:13px;
+cursor:pointer;
+opacity:.7;
+}
+
+.replay:hover{
+opacity:1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="dots" id="dots"></div>
+
+<div id="text" class="text"></div>
+
+<div id="book" class="book">
+
+<img src="https://images-na.ssl-images-amazon.com/images/P/4569858783.jpg">
+
+<div class="title">「やさしさ」と「冷たさ」の心理</div>
+
+<div class="author">加藤 諦三</div>
+
+<a class="button"
+href="https://aged-trouser-c00.notion.site/307f89d90a63802fb8d5ff7d9ceb4c29"
+target="_blank">
+
+感想記事を読む
+
+</a>
+
+<div class="replay" onclick="restartReel()">
+
+▶ もう一度見る
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const scenes=[
+
+`<div class="big">「やさしい人」と<br>「冷たい人」<br><br>その違いは<br>なんなのだろう。</div>`,
+`あの人の、<br>自分の、<br>冷たさは<br><br>傷つくのが怖いだけ。`,
+`人は弱さを<br>隠そうとすると<br><br>・嫌われないようにする<br><br>・無理していい人になる<br><br>・人の反応が気になる<br><br>心はどんどん疲れていく。`,
+`やさしさは<br>努力して作るものではない。<br><br>心が落ち着いたとき<br>自然に現れるもの。`,
+`自分の弱さを<br><br>「こんな自分もいる」<br><br>と認められたとき<br><br>人は少し楽になる。`,
+`<div class="big">人間関係に疲れたとき<br>思い出したい言葉。</div>`
+
+]
+
+let index=0
+
+const text=document.getElementById("text")
+const book=document.getElementById("book")
+const dotsContainer=document.getElementById("dots")
+
+let interval
+
+scenes.forEach(()=>{
+
+const dot=document.createElement("div")
+dot.classList.add("dot")
+dotsContainer.appendChild(dot)
+
+})
+
+const dots=document.querySelectorAll(".dot")
+
+function updateDots(){
+
+dots.forEach((d,i)=>{
+
+d.classList.toggle("active",i<=index)
+
+})
+
+}
+
+function showScene(){
+
+if(index < scenes.length){
+
+book.style.display="none"
+text.style.display="block"
+
+text.classList.remove("show")
+
+setTimeout(()=>{
+
+text.innerHTML=scenes[index]
+
+text.classList.add("show")
+
+updateDots()
+
+index++
+
+},200)
+
+}else{
+
+text.style.display="none"
+book.style.display="flex"
+
+clearInterval(interval)
+
+}
+
+}
+
+function restartReel(){
+
+index=0
+book.style.display="none"
+
+interval=setInterval(showScene,5000)
+
+showScene()
+
+}
+
+showScene()
+
+interval=setInterval(showScene,5000)
+
+</script>
+
+</body>
+</html>
